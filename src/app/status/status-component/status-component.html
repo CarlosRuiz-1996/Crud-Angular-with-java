@@ -1,0 +1,46 @@
+<div class="flex justify-between items-center mb-5">
+  <h2 class="text-3xl text-white font-bold">Listado de status de tareas</h2>
+  <z-button class="text-black" zType="outline" (click)="openDialog()">
+    Add status
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="lucide lucide-plus-icon lucide-plus"
+    >
+      <path d="M5 12h14" />
+      <path d="M12 5v14" />
+    </svg>
+  </z-button>
+
+</div>
+<div class="grid md:grid-cols-4 gap-4">
+  @for (status of statuses; track status.id) {
+    <z-card class="w-full md:w-94 dark">
+      <div>
+        <h2 class="text-2xl font-bold">{{ status.name }}</h2>
+        <p class="text-lg font-bold">{{ status.description }}</p>
+      </div>
+      <h3 class="flex justify-end text-sm font-bold">{{ status.created_at }}</h3>
+
+      <!-- <div class="flex items-center justify-end mt-6 gap-3">
+        <z-button zType="outline">
+          Add
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-icon lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </z-button>
+        <z-button zType="destructive">Delete
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2-icon lucide-trash-2"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </z-button>
+      </div> -->
+    </z-card>
+  }
+</div>
+
+ <!-- dialog del status -->
+
